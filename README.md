@@ -1,60 +1,92 @@
 # My First Project
 
-Welcome! This repository is a place to collect useful learning resources, keep practical notes, and practice the everyday workflow of maintaining a project with Git and GitHub.
+A beginner-friendly Python project for learning programming, testing, and GitHub workflows. The repository currently includes a command-line calculator, automated unit tests, and a small collection of learning resources.
 
-## What you'll find here
+## Project features
 
-- **Learning resources:** links to reliable guides for Git, GitHub, Markdown, and related tools.
-- **Project notes:** short explanations and examples that are useful to revisit.
-- **Contribution guide:** instructions for proposing improvements and adding resources.
+- Addition, subtraction, multiplication, and division
+- Floor division, modulo, and exponentiation
+- Input validation and helpful error messages
+- Protection against division by zero and unsupported numeric results
+- Automated tests using Python's built-in `unittest` framework
+- GitHub Actions workflow that runs the tests automatically
 
-## Getting started
+## Requirements
 
-1. Browse [the learning resources](docs/resources.md).
-2. Read [CONTRIBUTING.md](CONTRIBUTING.md) before suggesting a change.
-3. Open an issue to suggest a topic or report a problem.
-4. Submit a pull request when you're ready to contribute.
+- Python 3.10 or newer
+- No third-party Python packages are required
 
-## Project goals
+## Run the calculator
 
-- Keep information clear, practical, and beginner-friendly.
-- Prefer official documentation and reputable learning materials.
-- Include a short explanation of why each resource is useful.
-- Review links periodically so outdated information can be corrected.
-
-## Current status
-
-This is an evolving personal learning project. Suggestions and improvements are welcome.
-
-## License
-
-No open-source license has been selected yet. Until one is added, the contents are not granted an open-source reuse license by default.
-
-## First hands-on project: Python calculator
-
-The repository includes a small command-line calculator in `calculator.py`. It supports addition, subtraction, multiplication, and division, and handles invalid operators and division by zero.
-
-### Requirements
-
-- Python 3.8 or newer
-- No third-party packages are required
-
-### Run it
-
-From the repository folder, run:
+Clone the repository and open a terminal in the project folder:
 
 ```bash
+git clone https://github.com/BobMan60/my-first-project.git
+cd my-first-project
 python calculator.py
 ```
 
-Enter the first number, an operator (`+`, `-`, `*`, or `/`), and the second number. Enter `q` at the operator prompt to quit.
+On some Windows installations, use `py calculator.py` if the `python` command is not available.
 
-### Run the tests
+### Supported operations
 
-Run the automated test suite with:
+| Operator | Operation | Example |
+|---|---|---|
+| `+` | Addition | `8 + 2 = 10` |
+| `-` | Subtraction | `8 - 2 = 6` |
+| `*` | Multiplication | `8 * 2 = 16` |
+| `/` | Division | `8 / 2 = 4` |
+| `//` | Floor division | `9 // 2 = 4` |
+| `%` | Remainder (modulo) | `9 % 2 = 1` |
+| `**` | Exponentiation | `2 ** 3 = 8` |
+
+Enter `q` when asked for the first number to quit. The calculator uses real numbers; calculations that would produce complex or non-finite results are rejected with a clear message.
+
+## Run the tests
+
+Run the full test suite from the project folder:
 
 ```bash
-python -m unittest -v
+python -m unittest discover -v
 ```
 
-The tests cover all four operations, division by zero, and unsupported operators.
+The tests cover each operation, decimal arithmetic, invalid input, non-finite values, division by zero, and overflow.
+
+## Project structure
+
+```text
+my-first-project/
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+├── docs/
+│   ├── calculator-guide.md
+│   └── resources.md
+├── .gitignore
+├── calculator.py
+├── test_calculator.py
+├── CONTRIBUTING.md
+└── README.md
+```
+
+## Automatic testing
+
+GitHub Actions runs the unit tests when code is pushed to `main` or when a pull request targets `main`. You can see the results in the repository's **Actions** tab.
+
+## Learning resources
+
+- [Git documentation](https://git-scm.com/doc)
+- [GitHub Docs](https://docs.github.com/)
+- [GitHub Skills](https://skills.github.com/)
+- [Python tutorial](https://docs.python.org/3/tutorial/)
+- [Python unittest documentation](https://docs.python.org/3/library/unittest.html)
+
+See [docs/resources.md](docs/resources.md) for more learning links and [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
+
+## Project goals
+
+This is a learning project. Changes should be useful, understandable, tested, and documented. See [CONTRIBUTING.md](CONTRIBUTING.md) before proposing improvements.
+
+## License
+
+No open-source license has been selected. Until a license is added, the repository contents are not granted an open-source reuse license by default.
