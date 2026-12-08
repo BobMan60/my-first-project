@@ -5,12 +5,20 @@ from __future__ import annotations
 import math
 
 
+def _is_finite_number(value: float) -> bool:
+    """Return False for values too large to convert to a finite float."""
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
+
 def calculate(first: float, operator: str, second: float) -> float:
     """Perform a supported arithmetic operation on two finite numbers.
 
     Supported operators: +, -, *, /, //, %, and **.
     """
-    if not math.isfinite(first) or not math.isfinite(second):
+    if not _is_finite_number(first) or not _is_finite_number(second):
         raise ValueError("Please use finite numbers.")
 
     operations = {
@@ -36,7 +44,7 @@ def calculate(first: float, operator: str, second: float) -> float:
 
     # A negative number raised to a fractional power can produce a complex
     # result. This beginner calculator intentionally supports real numbers only.
-    if isinstance(result, complex) or not math.isfinite(result):
+    if isinstance(result, complex) or not _is_finite_number(result):
         raise ValueError("The result is outside the supported real-number range.")
 
     return result
@@ -50,7 +58,7 @@ def read_number(prompt: str) -> float:
     except ValueError as error:
         raise ValueError(f"{value!r} is not a valid number.") from error
 
-    if not math.isfinite(number):
+    if not _is_finite_number(number):
         raise ValueError("Please enter a finite number, such as 12 or 3.5.")
 
     return number
