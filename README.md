@@ -29,3 +29,32 @@ This is an evolving personal learning project. Suggestions and improvements are 
 ## License
 
 No open-source license has been selected yet. Until one is added, the contents are not granted an open-source reuse license by default.
+
+## First hands-on project: Python calculator
+
+The repository includes a small command-line calculator in `calculator.py`. It supports addition, subtraction, multiplication, and division, and handles invalid operators and division by zero.
+
+### Requirements
+
+- Python 3.8 or newer
+- No third-party packages are required
+
+### Run it
+
+From the repository folder, run:
+
+```bash
+python calculator.py
+```
+
+Enter the first number, an operator (`+`, `-`, `*`, or `/`), and the second number. Enter `q` at the operator prompt to quit.
+
+### Run the tests
+
+Run the automated test suite with:
+
+```bash
+python -m unittest -v
+```
+
+The tests cover all four operations, division by zero, and unsupported operators.
